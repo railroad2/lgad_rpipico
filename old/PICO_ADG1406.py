@@ -63,17 +63,15 @@ class PICO_ADG1406(object):
 
     def select_channel(self, nch):
         bch = self.__nch2bin(nch)
-        bch += str(self.EN.value())
         self.set_pins(bch)
         return 0
 
     def __nch2bin(self, nch):
-        if nch < 0:
-            raise "Invalid channel number"
-
-        nchb = int(bin(nch-1)[2:])
-         
-        return f"{nchb:04d}"
+        try:
+            return f"{int(bin(nch)[2:]):04d}"
+        except ValueError as e:
+            print (f"Value error : {nch}")
+            print (e)
 
     def __conv_to_01(self, anything):
         return int(bool(int(anything)))

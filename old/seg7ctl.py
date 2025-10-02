@@ -1,8 +1,8 @@
 # example from https://www.instructables.com/Raspberry-Pi-Pico-MX7219-Eight-Digits-of-Seven-Seg/
 
-# clk -> GPIO10
-# DIN -> GPIO11
-# cs  -> GPIO13
+# clk -> GPIO16 10
+# DIN -> GPIO17 11
+# cs  -> GPIO19 13
 
 import time
 
@@ -29,7 +29,6 @@ def ex_upcount():
     return
 
 def display(line):
-    # first parameter: # of SPI block of Pico
     spi = SPI(1, baudrate=10000000, polarity=1, phase=0, sck=Pin(10), mosi=Pin(11))
     ss = Pin(13, Pin.OUT)
 
@@ -37,6 +36,6 @@ def display(line):
     display.write_to_buffer(line)
     display.display()
 
-    time.sleep(0.2)
+    time.sleep(1.0)
 
-    return 0
+    return
